@@ -4,6 +4,19 @@ An interactive Three.js demonstrator for drawing terrain-bound rock fields and w
 
 This is a focused technical demo rather than a complete terrain editor. It makes the difficult part inspectable: believable fused stone masses that remain closed, deterministic, terrain-aware, and responsive enough for interactive authoring.
 
+## Contents
+
+- [🚀 Live demo](#-live-demo)
+- [Demo video](#demo-video)
+- [Showcase](#showcase)
+- [Run locally](#run-locally)
+- [What to try](#what-to-try)
+- [Field workshop: compare forms and inspect topology](docs/FIELD_WORKSHOP.md)
+- [Pipeline](#pipeline) · [Architecture guide](docs/ARCHITECTURE.md)
+- [Known boundaries](#known-boundaries)
+- [Codex skill](#codex-skill)
+- [License](#release-status-and-license) · [Security reporting](SECURITY.md)
+
 ## 🚀 Live demo
 
 [![Launch the interactive CragForge 3D](media/launch-live-demo.svg)](https://brajesh31-dev.github.io/cragforge-3d/)
@@ -30,10 +43,10 @@ Opening the source `index.html` directly from `raw.githubusercontent.com` or `fi
 
 ## Run locally
 
-Requirements: Node.js 20 or newer and a browser with WebGL 2.
+Requirements: Node.js 20.19+ in the 20.x line or Node.js 22.12+, and a browser with WebGL 2. CI uses Node.js 22.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -48,6 +61,8 @@ npm run preview
 ```
 
 ## What to try
+
+For a worked comparison using a fixed seed, see the [field workshop](docs/FIELD_WORKSHOP.md). It covers the topology measurements, keyboard limits, and the distinction between the app’s worker buffers and a mesh download.
 
 - Switch between **Rock field** and **Cliff**.
 - Draw a new area, click a generated mesh to edit it, and drag the boundary handles.
@@ -172,7 +187,7 @@ A five-run Linux/Node 24.19.0 CPU comparison (`npm run benchmark:worker`, 8 × 4
 | Range of largest timer gaps | 2,341.6–2,950.5 ms | 6.4–24.9 ms |
 | Median request completion time | 2,650.8 ms | 2,711.7 ms |
 
-This demonstrates CPU event-loop availability during extraction, **not browser input latency, render FPS, or faster geometry computation**. Worker timing includes startup and transfer; the benchmark excludes preview, debounce, main-thread reconstruction, terrain rebuilding and rendering. Runtime/hardware/load affect these numbers; they are observational, not CI thresholds. Browser/WebGL visual and interaction QA could not be completed in this environment: Chromium download returned a non-ZIP response and the cloud browser could not reach the local server. Cross-browser/mobile behavior and a deployment of this branch remain unverified.
+This demonstrates CPU event-loop availability during extraction, **not browser input latency, render FPS, or faster geometry computation**. Worker timing includes startup and transfer; the benchmark excludes preview, debounce, main-thread reconstruction, terrain rebuilding and rendering. Runtime/hardware/load affect these numbers; they are observational, not CI thresholds. A separate Chromium review used software WebGL at 1440 px and 390 px. It verified initial rendering, switching to Cliff, changing geology to Sandstone, and keyboard activation of Wireframe. This does not establish hardware performance, physical touch behavior, or cross-browser support.
 
 ## Known boundaries
 
@@ -195,4 +210,4 @@ Maintained by [**Brajesh Kumar**](https://github.com/brajesh31-dev) with **OpenA
 
 Released under the [MIT License](LICENSE). Copyright © 2026 Brajesh Kumar.
 
-This is the standalone public release of CragForge 3D.
+The [public Pages demo](https://brajesh31-dev.github.io/cragforge-3d/) is a static build. This repository does not claim a versioned GitHub Release or a public npm package.
